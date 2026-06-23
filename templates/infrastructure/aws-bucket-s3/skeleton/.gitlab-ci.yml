@@ -1,0 +1,19 @@
+stages:
+  - setup
+  - build
+  - deploy
+
+setup:
+  stage: setup
+  script:
+    - echo "Setting up..."
+
+build:
+  stage: build
+  script:
+    - echo "Building..."
+
+deploy:
+  stage: deploy
+  script:
+    - echo "Deploying..."

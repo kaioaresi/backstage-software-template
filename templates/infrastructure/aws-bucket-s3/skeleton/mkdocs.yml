@@ -1,0 +1,13 @@
+site_name: '${{ values.name }}'
+site_description: 'Main documentation for ${{ values.name }}'
+repo_url: ${{ values.repoUrl }}
+docs_dir: docs
+edit_uri: edit/main/docs
+
+
+plugins:
+  - techdocs-core
+
+nav:
+  - Overview:
+    - Description of project: 'index.md'

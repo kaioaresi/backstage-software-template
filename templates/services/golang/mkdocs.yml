@@ -1,0 +1,11 @@
+site_name: 'App golang template'
+site_description: 'Main documentation template golang'
+repo_url: https://gitlab.com/kaioaresi/backstage-software-template
+edit_uri: edit/main/templates/services/golang/docs
+
+plugins:
+  - techdocs-core
+
+nav:
+  - Overview:
+    - Description of project: 'index.md'

@@ -1,0 +1,32 @@
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: backstage-templates
+  description: Scaffolder templates (golden paths) para serviços e infraestrutura.
+  annotations:
+    gitlab.com/project-slug: kaioaresi/backstage-software-template
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - templates
+
+  links:
+    - url: https://aresicorp.com.br
+spec:
+  type: scaffolder-templates
+  owner: default/maintainers
+  lifecycle: production
+---
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: location-backstage-templates
+  description: Locations de templates (serviços e infraestrutura)
+spec:
+  type: url
+  targets:
+    # Services templates
+    - ./templates/services/**/template.yaml
+
+    # Infrastructure templates
+    - ./templates/infrastructure/**/template.yaml

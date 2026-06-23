@@ -1,0 +1,69 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: golang-template
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  title: Golang Application Template
+  description: Golang App template
+  tags: [golang, services, golden-path,stable]
+spec:
+  owner: group:default/maintainers
+  type: service
+  supportsDryRun: true
+
+  parameters:
+    - title: Application data
+      required:
+        - name
+        - owner
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Name for application
+          pattern: '^[a-z0-9-]+$'
+        owner:
+          title: Owner
+          type: string
+          description: Owner for application
+          ui:field: EntityPicker
+          ui:options:
+            catalogFilter:
+              kind: Group
+          
+  steps:
+    - id: fetch-base
+      name: Fetch Base
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          name: ${{ parameters.name }}
+          owner: ${{ parameters.owner }}
+          description: ${{ parameters.description }}
+
+    - id: publish
+      name: Publish
+      action: publish:gitlab
+      input:
+        repoUrl: gitlab.com?repo=${{ parameters.name }}&owner=backstage-portal1
+        gitCommitMessage: "Init repo application ${{ parameters.name }}"
+        defaultBranch: 'main'
+        repoVisibility: "private"
+
+    - id: register
+      name: Register in catalog
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps.publish.output.repoContentsUrl }}
+        catalogInfoPath: '/catalog-info.yaml'
+
+  output:
+    links:
+      - title: Repository
+        url: ${{ steps['publish'].output.remoteUrl }}
+
+      - title: Open in catalog
+        icon: catalog
+        entityRef: ${{ steps['register'].output.entityRef }}

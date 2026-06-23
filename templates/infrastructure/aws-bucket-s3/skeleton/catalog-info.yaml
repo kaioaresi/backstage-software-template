@@ -1,0 +1,15 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: s3-${{ values.name }}-${{ values.environment }}
+  description: AWS S3 bucket provisioned via Backstage template
+  annotations:
+    aws.amazon.com/bucket-name: ${{ values.name }}-${{ values.environment }}
+  tags:
+  - aws
+  - s3
+  - storage
+spec:
+  type: s3-bucket
+  owner: ${{ parameters.owner }}
+  system: cloud-storage

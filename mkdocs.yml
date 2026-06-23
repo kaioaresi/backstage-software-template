@@ -1,0 +1,13 @@
+site_name: 'Backstage software template'
+site_description: 'Main documentation for templates'
+repo_url: https://gitlab.com/kaioaresi/backstage-software-template
+docs_dir: docs
+edit_uri: edit/main/docs
+
+
+plugins:
+  - techdocs-core
+
+nav:
+  - Overview:
+    - Description of template: 'index.md'

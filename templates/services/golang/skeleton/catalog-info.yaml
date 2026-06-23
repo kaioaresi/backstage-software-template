@@ -1,0 +1,14 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{ values.name }}
+  description: ${{ values.description | default("Application in golang - " + values.name) }}
+  annotations:
+    gitlab.com/project-slug: kaioaresi/${{ values.name }}
+    backstage.io/techdocs-ref: dir:.
+  tags:
+  - golang
+spec:
+  type: service
+  owner: ${{ values.owner }}
+  lifecycle: experimental
